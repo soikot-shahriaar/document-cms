@@ -1,0 +1,22 @@
+# Deny direct access to uploaded files
+# Files should only be accessed through download.php
+
+# Deny all access
+Deny from all
+
+# Allow only specific file types (as backup security)
+<FilesMatch "\.(pdf|doc|docx|txt|rtf|odt)$">
+    # Still deny direct access - files must go through download.php
+    Deny from all
+</FilesMatch>
+
+# Prevent execution of PHP files
+<FilesMatch "\.php$">
+    Deny from all
+</FilesMatch>
+
+# Prevent access to hidden files
+<FilesMatch "^\.">
+    Deny from all
+</FilesMatch>
+
